@@ -54,4 +54,27 @@ public class Bank {
         boolean result = balance >= minimumBalance;
         return result;
     }
+
+    // Method 6: Deposit Amount
+    boolean deposit(double amount) {
+        if (amount > 0) {
+            balance = balance + amount;
+            return true;
+        }
+        return false;
+    }
+
+    // Method 7: Withdraw Amount
+    boolean withdraw(double amount) {
+        if (amount > 0 && amount <= balance) {
+            balance = balance - amount;
+            return true;
+        }
+        return false;
+    }
+
+    // Method 8: Check Balance
+    double checkBalance() {
+        return balance;
+    }
 }
