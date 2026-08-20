@@ -77,4 +77,16 @@ public class Bank {
     double checkBalance() {
         return balance;
     }
+
+    // NEW Method 9: Match Account Number
+    boolean matchesAccountNumber(long searchAccountNumber) {
+        return this.accountNumber == searchAccountNumber;
+    }
+
+    // NEW Method 10: Display Complete Details
+    void displayCompleteDetails() {
+        displayBankDetails();
+        displayUserDetails();
+        displayAccountDetails();
+    }
 }
