@@ -7,241 +7,397 @@ public class BankMenu {
 
         Scanner scanner = new Scanner(System.in);
 
-        // Create array to store multiple Bank objects
-        Bank[] banks = new Bank[3];
-
-        // Create first Bank object
-        System.out.println("Enter details for Account 1");
-
-        System.out.print("Enter Bank Name: ");
-        String bankName1 = scanner.nextLine();
-
-        System.out.print("Enter User ID: ");
-        int userId1 = scanner.nextInt();
+        // =====================================================
+        // STEP 1: RECEIVE NUMBER OF ACCOUNTS
+        // =====================================================
+        System.out.print("Enter number of accounts: ");
+        int numberOfAccounts = scanner.nextInt();
         scanner.nextLine();
 
-        System.out.print("Enter User Name: ");
-        String userName1 = scanner.nextLine();
+        // =====================================================
+        // STEP 2: CREATE BANK ARRAY
+        // =====================================================
+        Bank[] bankAccounts = new Bank[numberOfAccounts];
 
-        System.out.print("Enter Account Number: ");
-        long accountNumber1 = scanner.nextLong();
-        scanner.nextLine();
+        // =====================================================
+        // STEP 3: CREATE AND STORE BANK OBJECTS
+        // =====================================================
+        for (int i = 0; i < numberOfAccounts; i++) {
 
-        System.out.print("Enter Account Type (Savings/Current): ");
-        String accountType1 = scanner.nextLine();
+            System.out.println("\n===== ENTER DETAILS FOR ACCOUNT "
+                    + (i + 1) + " =====");
 
-        System.out.print("Enter Opening Balance: ");
-        double balance1 = scanner.nextDouble();
-        scanner.nextLine();
+            System.out.print("Enter Bank Name: ");
+            String bankName = scanner.nextLine();
 
-        boolean validAccount1
-                = balance1 >= 1000
-                && (accountType1.equalsIgnoreCase("Savings")
-                || accountType1.equalsIgnoreCase("Current"));
+            System.out.print("Enter User ID: ");
+            int userId = scanner.nextInt();
+            scanner.nextLine();
 
-        if (validAccount1) {
-            banks[0] = new Bank(
-                    bankName1,
-                    userId1,
-                    userName1,
-                    accountNumber1,
-                    accountType1,
-                    balance1
-            );
+            System.out.print("Enter User Name: ");
+            String userName = scanner.nextLine();
 
-            System.out.println("Account 1 created successfully!");
-        } else {
-            System.out.println("Invalid account details for Account 1.");
-        }
+            System.out.print("Enter Account Number: ");
+            long accountNumber = scanner.nextLong();
+            scanner.nextLine();
 
-        // Create second Bank object
-        System.out.println("\nEnter details for Account 2");
+            System.out.print("Enter Account Type (Savings/Current): ");
+            String accountType = scanner.nextLine();
 
-        System.out.print("Enter Bank Name: ");
-        String bankName2 = scanner.nextLine();
+            System.out.print("Enter Opening Balance: ");
+            double balance = scanner.nextDouble();
+            scanner.nextLine();
 
-        System.out.print("Enter User ID: ");
-        int userId2 = scanner.nextInt();
-        scanner.nextLine();
+            // Validate account details
+            boolean validAccount
+                    = balance >= 1000
+                    && (accountType.equalsIgnoreCase("Savings")
+                    || accountType.equalsIgnoreCase("Current"));
 
-        System.out.print("Enter User Name: ");
-        String userName2 = scanner.nextLine();
+            if (validAccount) {
 
-        System.out.print("Enter Account Number: ");
-        long accountNumber2 = scanner.nextLong();
-        scanner.nextLine();
+                bankAccounts[i] = new Bank(
+                        bankName,
+                        userId,
+                        userName,
+                        accountNumber,
+                        accountType,
+                        balance
+                );
 
-        System.out.print("Enter Account Type (Savings/Current): ");
-        String accountType2 = scanner.nextLine();
+                System.out.println(
+                        "Account " + (i + 1)
+                        + " created successfully!"
+                );
 
-        System.out.print("Enter Opening Balance: ");
-        double balance2 = scanner.nextDouble();
-        scanner.nextLine();
+            } else {
 
-        boolean validAccount2
-                = balance2 >= 1000
-                && (accountType2.equalsIgnoreCase("Savings")
-                || accountType2.equalsIgnoreCase("Current"));
-
-        if (validAccount2) {
-            banks[1] = new Bank(
-                    bankName2,
-                    userId2,
-                    userName2,
-                    accountNumber2,
-                    accountType2,
-                    balance2
-            );
-
-            System.out.println("Account 2 created successfully!");
-        } else {
-            System.out.println("Invalid account details for Account 2.");
-        }
-
-        // Create third Bank object
-        System.out.println("\nEnter details for Account 3");
-
-        System.out.print("Enter Bank Name: ");
-        String bankName3 = scanner.nextLine();
-
-        System.out.print("Enter User ID: ");
-        int userId3 = scanner.nextInt();
-        scanner.nextLine();
-
-        System.out.print("Enter User Name: ");
-        String userName3 = scanner.nextLine();
-
-        System.out.print("Enter Account Number: ");
-        long accountNumber3 = scanner.nextLong();
-        scanner.nextLine();
-
-        System.out.print("Enter Account Type (Savings/Current): ");
-        String accountType3 = scanner.nextLine();
-
-        System.out.print("Enter Opening Balance: ");
-        double balance3 = scanner.nextDouble();
-        scanner.nextLine();
-
-        boolean validAccount3
-                = balance3 >= 1000
-                && (accountType3.equalsIgnoreCase("Savings")
-                || accountType3.equalsIgnoreCase("Current"));
-
-        if (validAccount3) {
-            banks[2] = new Bank(
-                    bankName3,
-                    userId3,
-                    userName3,
-                    accountNumber3,
-                    accountType3,
-                    balance3
-            );
-
-            System.out.println("Account 3 created successfully!");
-        } else {
-            System.out.println("Invalid account details for Account 3.");
-        }
-
-        // Search for an account
-        System.out.print("\nEnter Account Number to search: ");
-        long searchAccountNumber = scanner.nextLong();
-
-        Bank selectedBank = null;
-
-        // Search the Bank array
-        for (Bank bank : banks) {
-
-            if (bank != null
-                    && bank.matchesAccountNumber(searchAccountNumber)) {
-
-                selectedBank = bank;
-                break;
+                System.out.println(
+                        "Invalid account details for Account "
+                        + (i + 1)
+                );
             }
         }
 
-        // Check whether account was found
-        if (selectedBank == null) {
+        // =====================================================
+        // STEP 4: BANK MENU
+        // =====================================================
+        int choice;
 
-            System.out.println("Account not found.");
+        do {
 
-        } else {
+            System.out.println("\n==============================");
+            System.out.println("        BANK MENU");
+            System.out.println("==============================");
+            System.out.println("1. Display All Account Details");
+            System.out.println("2. Deposit Amount");
+            System.out.println("3. Withdraw Amount");
+            System.out.println("4. Check Balance");
+            System.out.println("5. Display Account Summary");
+            System.out.println("6. Check Minimum Balance");
+            System.out.println("0. Exit");
+            System.out.println("==============================");
 
-            System.out.println("\nAccount found successfully!");
+            System.out.print("Enter your choice: ");
+            choice = scanner.nextInt();
 
-            int choice;
+            switch (choice) {
 
-            do {
+                // =================================================
+                // OPTION 1: DISPLAY ALL ACCOUNT DETAILS
+                // =================================================
+                case 1:
 
-                System.out.println("\n===== BANK MENU =====");
-                System.out.println("1. Display Bank Details");
-                System.out.println("2. Display User Details");
-                System.out.println("3. Display Account Details");
-                System.out.println("4. Account Summary");
-                System.out.println("5. Check Minimum Balance");
-                System.out.println("6. Display Complete Details");
-                System.out.println("7. Exit");
+                    System.out.println(
+                            "\n===== ALL ACCOUNT DETAILS ====="
+                    );
 
-                System.out.print("Enter your choice: ");
-                choice = scanner.nextInt();
+                    for (int i = 0; i < numberOfAccounts; i++) {
 
-                switch (choice) {
+                        if (bankAccounts[i] != null) {
 
-                    case 1:
-                        selectedBank.displayBankDetails();
-                        break;
-
-                    case 2:
-                        selectedBank.displayUserDetails();
-                        break;
-
-                    case 3:
-                        selectedBank.displayAccountDetails();
-                        break;
-
-                    case 4:
-                        System.out.println("\nAccount Summary:");
-                        System.out.println(
-                                selectedBank.createAccountSummary()
-                        );
-                        break;
-
-                    case 5:
-                        System.out.print("Enter Minimum Balance: ");
-                        double minimumBalance = scanner.nextDouble();
-
-                        boolean result
-                                = selectedBank.hasMinimumBalance(minimumBalance);
-
-                        if (result) {
                             System.out.println(
-                                    "Minimum balance is maintained."
+                                    "\n----- Account " + (i + 1)
+                                    + " -----"
                             );
-                        } else {
+
+                            bankAccounts[i].displayCompleteDetails();
+                        }
+                    }
+
+                    break;
+
+                // =================================================
+                // OPTION 2: DEPOSIT AMOUNT
+                // =================================================
+                case 2:
+
+                    System.out.print("Enter account number: ");
+                    long selectedAccountNumber = scanner.nextLong();
+
+                    Bank selectedAccount = null;
+
+                    // Search for the account
+                    for (int i = 0; i < numberOfAccounts; i++) {
+
+                        if (bankAccounts[i] != null
+                                && bankAccounts[i]
+                                        .matchesAccountNumber(
+                                                selectedAccountNumber)) {
+
+                            selectedAccount = bankAccounts[i];
+                            break;
+                        }
+                    }
+
+                    if (selectedAccount == null) {
+
+                        System.out.println("Account not found.");
+
+                    } else {
+
+                        System.out.print("Enter deposit amount: ");
+                        double depositAmount = scanner.nextDouble();
+
+                        boolean depositResult
+                                = selectedAccount.deposit(depositAmount);
+
+                        if (depositResult) {
+
+                            System.out.println("Deposit successful.");
+
                             System.out.println(
-                                    "Minimum balance is not maintained."
+                                    "Updated Balance: "
+                                    + selectedAccount.checkBalance()
+                            );
+
+                        } else {
+
+                            System.out.println("Deposit failed.");
+                        }
+                    }
+
+                    break;
+
+                // =================================================
+                // OPTION 3: WITHDRAW AMOUNT
+                // =================================================
+                case 3:
+
+                    System.out.print("Enter account number: ");
+                    selectedAccountNumber = scanner.nextLong();
+
+                    selectedAccount = null;
+
+                    // Search for the account
+                    for (int i = 0; i < numberOfAccounts; i++) {
+
+                        if (bankAccounts[i] != null
+                                && bankAccounts[i]
+                                        .matchesAccountNumber(
+                                                selectedAccountNumber)) {
+
+                            selectedAccount = bankAccounts[i];
+                            break;
+                        }
+                    }
+
+                    if (selectedAccount == null) {
+
+                        System.out.println("Account not found.");
+
+                    } else {
+
+                        System.out.print("Enter withdrawal amount: ");
+                        double withdrawalAmount = scanner.nextDouble();
+
+                        boolean withdrawalResult
+                                = selectedAccount.withdraw(
+                                        withdrawalAmount
+                                );
+
+                        if (withdrawalResult) {
+
+                            System.out.println(
+                                    "Withdrawal successful."
+                            );
+
+                            System.out.println(
+                                    "Updated Balance: "
+                                    + selectedAccount.checkBalance()
+                            );
+
+                        } else {
+
+                            System.out.println(
+                                    "Withdrawal failed."
                             );
                         }
-                        break;
+                    }
 
-                    case 6:
-                        System.out.println("\nComplete Account Details:");
-                        selectedBank.displayCompleteDetails();
-                        break;
+                    break;
 
-                    case 7:
+                // =================================================
+                // OPTION 4: CHECK BALANCE
+                // =================================================
+                case 4:
+
+                    System.out.print("Enter account number: ");
+                    selectedAccountNumber = scanner.nextLong();
+
+                    selectedAccount = null;
+
+                    // Search for the account
+                    for (int i = 0; i < numberOfAccounts; i++) {
+
+                        if (bankAccounts[i] != null
+                                && bankAccounts[i]
+                                        .matchesAccountNumber(
+                                                selectedAccountNumber)) {
+
+                            selectedAccount = bankAccounts[i];
+                            break;
+                        }
+                    }
+
+                    if (selectedAccount == null) {
+
+                        System.out.println("Account not found.");
+
+                    } else {
+
                         System.out.println(
-                                "Thank you for using Bank Management System."
+                                "Current Balance: "
+                                + selectedAccount.checkBalance()
                         );
-                        break;
+                    }
 
-                    default:
+                    break;
+
+                // =================================================
+                // OPTION 5: DISPLAY ACCOUNT SUMMARY
+                // =================================================
+                case 5:
+
+                    System.out.print("Enter account number: ");
+                    selectedAccountNumber = scanner.nextLong();
+
+                    selectedAccount = null;
+
+                    // Search for the account
+                    for (int i = 0; i < numberOfAccounts; i++) {
+
+                        if (bankAccounts[i] != null
+                                && bankAccounts[i]
+                                        .matchesAccountNumber(
+                                                selectedAccountNumber)) {
+
+                            selectedAccount = bankAccounts[i];
+                            break;
+                        }
+                    }
+
+                    if (selectedAccount == null) {
+
+                        System.out.println("Account not found.");
+
+                    } else {
+
+                        String summary
+                                = selectedAccount.createAccountSummary();
+
                         System.out.println(
-                                "Invalid choice. Please enter 1 to 7."
+                                "\n===== ACCOUNT SUMMARY ====="
                         );
-                }
 
-            } while (choice != 7);
-        }
+                        System.out.println(summary);
+                    }
+
+                    break;
+
+                // =================================================
+                // OPTION 6: CHECK MINIMUM BALANCE
+                // =================================================
+                case 6:
+
+                    System.out.print("Enter account number: ");
+                    selectedAccountNumber = scanner.nextLong();
+
+                    selectedAccount = null;
+
+                    // Search for the account
+                    for (int i = 0; i < numberOfAccounts; i++) {
+
+                        if (bankAccounts[i] != null
+                                && bankAccounts[i]
+                                        .matchesAccountNumber(
+                                                selectedAccountNumber)) {
+
+                            selectedAccount = bankAccounts[i];
+                            break;
+                        }
+                    }
+
+                    if (selectedAccount == null) {
+
+                        System.out.println("Account not found.");
+
+                    } else {
+
+                        System.out.print(
+                                "Enter required minimum balance: "
+                        );
+
+                        double minimumBalance
+                                = scanner.nextDouble();
+
+                        boolean minimumBalanceResult
+                                = selectedAccount.hasMinimumBalance(
+                                        minimumBalance
+                                );
+
+                        if (minimumBalanceResult) {
+
+                            System.out.println(
+                                    "Account maintains the "
+                                    + "required minimum balance."
+                            );
+
+                        } else {
+
+                            System.out.println(
+                                    "Account does not maintain "
+                                    + "the required minimum balance."
+                            );
+                        }
+                    }
+
+                    break;
+
+                // =================================================
+                // OPTION 0: EXIT
+                // =================================================
+                case 0:
+
+                    System.out.println(
+                            "\nThank you for using "
+                            + "Bank Management System."
+                    );
+
+                    break;
+
+                // =================================================
+                // INVALID OPTION
+                // =================================================
+                default:
+
+                    System.out.println(
+                            "Invalid choice. Please enter "
+                            + "a number from 0 to 6."
+                    );
+            }
+
+        } while (choice != 0);
 
         scanner.close();
     }
